@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitySim — download</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #1e3a5f 0%, #161b22 420px);
+    color: #e6edf3; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 20px 60px;
+  }
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 16px;
+    max-width: 720px; width: 100%; padding: 40px 36px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  }
+  .head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+  .head img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 34px; letter-spacing: .5px; }
+  .tagline { color: #9da7b3; margin: 6px 0 26px; font-size: 15px; }
+  .version {
+    display: inline-block; background: #1f6feb22; border: 1px solid #1f6feb66;
+    color: #79b8ff; border-radius: 999px; padding: 3px 12px;
+    font-size: 13px; margin-bottom: 22px;
+  }
+  .btns { display: grid; gap: 12px; }
+  .btn {
+    display: flex; align-items: center; gap: 14px; text-decoration: none;
+    background: #21262d; border: 1px solid #30363d; border-radius: 12px;
+    padding: 16px 18px; color: #e6edf3; transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: #1f6feb; background: #1c2128; }
+  .btn .os { font-size: 17px; font-weight: 600; }
+  .btn .sub { font-size: 13px; color: #9da7b3; margin-top: 2px; }
+  .btn .ico { font-size: 26px; }
+  .btn.primary { background: #1f6feb; border-color: #1f6feb; }
+  .btn.primary:hover { background: #388bfd; }
+  .btn.primary .sub { color: #dce7fb; }
+  .note {
+    margin-top: 26px; font-size: 13.5px; color: #9da7b3; line-height: 1.55;
+    border-top: 1px solid #30363d; padding-top: 18px;
+  }
+  .note b { color: #e6edf3; }
+  .note code { background: #21262d; padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  .small { margin-top: 14px; font-size: 13px; }
+  .small a { color: #58a6ff; text-decoration: none; }
+  .small a:hover { text-decoration: underline; }
+  .err { color: #f0883e; }
+  footer { margin-top: 22px; font-size: 12.5px; color: #6e7681; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <img src="./citysim.png" alt="CitySim icon">
+      <div>
+        <h1>CitySim</h1>
+        <div class="tagline">D&amp;D city-campaign tracker for Taifun — months, regiments,
+        ledger, and the full dice history. Your campaign database syncs itself.</div>
+      </div>
+    </div>
+    <span class="version" id="version">checking for the latest version…</span>
+
+    <div class="btns" id="btns">
+      <a class="btn" id="btn-windows" href="#" hidden>
+        <span class="ico">🪟</span>
+        <span><span class="os">Windows</span><br>
+        <span class="sub">Windows 10/11, 64-bit — download the .zip</span></span>
+      </a>
+      <a class="btn" id="btn-macos" href="#" hidden>
+        <span class="ico"></span>
+        <span><span class="os">macOS</span><br>
+        <span class="sub">Apple Silicon (M1–M4) — download the .zip</span></span>
+      </a>
+      <a class="btn" id="btn-linux" href="#" hidden>
+        <span class="ico">🐧</span>
+        <span><span class="os">Linux</span><br>
+        <span class="sub">x86-64 — download the .zip</span></span>
+      </a>
+    </div>
+
+    <div class="note" id="firstRun">
+      <b>First time? Three steps:</b><br>
+      1. Download the zip for your system and <b>unzip it</b> (right-click → Extract All on
+      Windows; double-click on macOS/Linux).<br>
+      2. Run it: <b>Windows</b> → double-click <code>CitySim.exe</code>. If a blue
+      SmartScreen window says “Windows protected your PC”: click <b>More info</b> →
+      <b>Run anyway</b> (the app just isn’t signed with a paid certificate — it’s safe).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<b>macOS</b> → open <code>CitySim</code>, then right-click the app →
+      <b>Open</b> → <b>Open</b> again (first time only).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<b>Linux</b> → in the folder: <code>./CitySim</code>.<br>
+      3. That’s it. Your campaign database and settings live in the <code>data/</code> and
+      <code>config/</code> folders next to the app — back those up if you care about them.
+      The app checks for updates (including a newer campaign database) on its own.
+    </div>
+
+    <div class="small" id="fallback" hidden>
+      <span class="err" id="fallbackMsg"></span>
+      <a id="fallbackLink" href="https://github.com/TanTheMan01/citysim-releases/releases">
+        All downloads &amp; older versions →</a>
+    </div>
+    <div class="small">
+      <a href="https://github.com/TanTheMan01/citysim-releases/releases">All downloads &amp; older versions →</a>
+    </div>
+  </div>
+  <footer>CitySim — a Taifun campaign tool. Source is private; this page is the public
+  download channel.</footer>
+
+<script>
+(function () {
+  var API = "https://api.github.com/repos/TanTheMan01/citysim-releases/releases/latest";
+  var REL = "https://github.com/TanTheMan01/citysim-releases/releases";
+  var ids = { windows: "btn-windows", macos: "btn-macos", linux: "btn-linux" };
+
+  function show(id, url) {
+    var el = document.getElementById(id);
+    el.href = url; el.hidden = false;
+  }
+  function fallback(msg) {
+    document.getElementById("version").textContent = "CitySim";
+    document.getElementById("fallbackMsg").textContent = msg + " ";
+    document.getElementById("fallback").hidden = false;
+  }
+
+  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) {
+      if (r.status === 404) throw new Error("404");
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(function (rel) {
+      document.getElementById("version").textContent = "latest version: " + rel.tag_name;
+      var assets = rel.assets || [];
+      function find(re) {
+        for (var i = 0; i < assets.length; i++)
+          if (re.test(assets[i].name)) return assets[i].browser_download_url;
+        return null;
+      }
+      var w = find(/-windows-/i), m = find(/-darwin-/i), l = find(/-linux-/i);
+      if (w) show(ids.windows, w);
+      if (m) show(ids.macos, m);
+      if (l) show(ids.linux, l);
+      if (!w && !m && !l) fallback("No downloads attached to the latest release yet.");
+    })
+    .catch(function (err) {
+      if (err && err.message === "404")
+        fallback("No releases published yet — check back soon. ");
+      else
+        fallback("Couldn’t reach GitHub (offline?) — use the link below. ");
+    });
+})();
+</script>
+</body>
+</html>
